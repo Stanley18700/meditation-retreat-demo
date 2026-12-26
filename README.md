@@ -1,9 +1,14 @@
 # Meditation retreat reservation demo
 
-A clickable concept demo of a retreat reservation page with a "no repeat in a row" rule, in English and Burmese.
+A clickable concept demo of a retreat reservation page with a "no repeat in a row" rule, in Burmese and English.
 
 - This is a proposal, not an official site of any center.
 - All people in it are invented. Whatever a visitor types stays in that visitor's browser.
 - Photos belong to the centers and are used for this proposal only. Please don't reuse them.
 
-The whole demo is `index.html`. Open it in a browser to run it.
+## Pages
+
+- `/` has a menu to switch between the two centers.
+- `/18-mile/` and `/mrauk-u/` show one center only.
+
+All three load the same `app.js` and `app.css`. After changing either file, raise the `?v=` number in the three `index.html` files so browsers fetch the new copy.
