@@ -76,7 +76,7 @@ const shift=(s,n)=>{const[y,m,d]=pd(s);return new Date(Date.UTC(y,m-1,d+n)).toIS
 
 /* ---------- ID numbers: one person, one key, however it is typed ---------- */
 const TW=st=>TWN[st]||[];
-const TYP=[['N','နိုင်'],['E','ဧည့်'],['P','ပြု']];
+const TYP=[['N','နိုင်'],['E','ဧည့်'],['P','ပြု'],['T','သာသနာ'],['Y','ယာယီ'],['S','စ']];
 const digits=s=>String(s??'').replace(/[၀-၉]/g,c=>c.charCodeAt(0)-0x1040);
 const makeId=(st,tw,ty,n)=>{st=+digits(st);n=digits(n).replace(/\D/g,'');tw=String(tw).replace(/\s/g,'').toUpperCase();tw=tw.replace(/၀/g,'ဝ');const f=TW(st).find(x=>x[1]===tw)||TW(st).find(x=>x[0]===tw);if(f)tw=f[1];const y=TYP.find(x=>x.includes(String(ty).trim().toUpperCase())||x.includes(String(ty).trim()));return st>=1&&st<=14&&tw&&y&&n.length===6?`${st}/${tw}(${y[0]})${n}`:null};
 const readId=s=>{s=digits(s).replace(/\s/g,'');const m=s.match(/^(\d{1,2})\/([^()]+)\(([^()]+)\)(\d{6})$/);if(m)return makeId(m[1],m[2],m[3].replace(/^NAING$/i,'N'),m[4]);s=s.toUpperCase();return /^[A-Z0-9-]{5,}$/.test(s)?'ID:'+s:null};
@@ -273,7 +273,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
       if(!C().people[k])C().people[k]={name:q[0],father:q[1],phone:q[3]||'',g:'',as:'lay'};ids.push(add(U.oret[U.c],k,'form').id);a++});
     const held=sorted().held.filter(x=>ids.includes(x.g.id)).length;A.shut();render();toast(t('impR',{a:mm(a),b:mm(held),c:mm(c)}))}
 });
-const boot=d=>{if(d?.U)Object.assign(U,d.U);if(ONLY)U.c=ONLY;try{history.scrollRestoration='manual'}catch{}const h=history.state;show(d?.U?here():h?.yogi);hist2('replace',at,h?.y||0);render();if(h?.y)scrollTo(0,h.y)};
+const boot=d=>{if(d?.U)Object.assign(U,d.U);if(ONLY)U.c=ONLY;try{history.scrollRestoration='manual'}catch{}const h=history.state;show(d?.U?here():h?.yogi||(new URLSearchParams(location.search).has('office')?{view:'office',c:U.c,r:null,p:null,tab:U.tab}:null));hist2('replace',at,h?.y||0);render();if(h?.y)scrollTo(0,h.y)};
 addEventListener('pagehide',()=>hist2('replace',at,scrollY));
 window.claude?.hot?.snapshot?.(()=>{grab();return{U:JSON.parse(JSON.stringify(U))}});
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
