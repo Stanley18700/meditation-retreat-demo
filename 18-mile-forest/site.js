@@ -33,14 +33,14 @@ const mem={get(k){try{return JSON.parse(localStorage.getItem('mile-'+k))}catch{r
 let l=mem.get('lang')??1;
 const MD='၀၁၂၃၄၅၆၇၈၉',d=n=>l?String(n).replace(/\d/g,x=>MD[x]):String(n),lat=s=>String(s).replace(/[၀-၉]/g,x=>MD.indexOf(x));
 const t=(k,n)=>T[k][l].replace('{n}',n===undefined?'':d(n)),my=s=>`<span lang="my">${esc(s)}</span>`;
-const url=p=>p.startsWith('http')?p:CDN+encodeURI(p).replace(/#/g,'%23').replace(/\?/g,'%3F');
+const url=p=>p.startsWith('http')?p:CDN+encodeURI(p).replace(/#/g,'%23').replace(/\?/g,'%3F').replace(/%252B/g,'%2B');
 const clock=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return d(h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x)};
 const head=(h,p='',b='')=>`<div class="ph"><div class="in">${b?`<a class="back" href="#${b}">${t('back')}</a>`:''}<h1>${h}</h1>${p?`<p>${p}</p>`:''}</div></div>`;
 const wait=()=>`<section><div class="in" role="status">${t('load')}</div></section>`,fail=()=>`<section><div class="in"><p>${t('err')}</p><button class="go s" data-a="retry">${t('retry')}</button></div></section>`;
 
 /* ---------- content ---------- */
 let D,talks=new Map;
-const data=fetch('data.json?v=1').then(r=>r.ok?r.json():Promise.reject()).then(x=>{D=x;x.audio.forEach(([id,name,pre,ts])=>ts.forEach(([i,title,p],k)=>talks.set(i,{i,title,s:id,name,k,ext:p.startsWith('http'),src:url(p.startsWith('http')?p:p.startsWith('audios/')||p.startsWith('18mileforest/')?p:pre+p)})));x.n=talks.size});
+const data=fetch('data.json?v=2').then(r=>r.ok?r.json():Promise.reject()).then(x=>{D=x;x.audio.forEach(([id,name,pre,ts])=>ts.forEach(([i,title,p],k)=>talks.set(i,{i,title,s:id,name,k,ext:p.startsWith('http'),src:url(p.startsWith('http')?p:p.startsWith('audios/')||p.startsWith('18mileforest/')?p:pre+p)})));x.n=talks.size});
 const page={};
 const wp=id=>page[id]??=fetch(API+id+'?_fields=content').then(r=>r.ok?r.json():Promise.reject()).then(j=>new DOMParser().parseFromString(j.content.rendered,'text/html')).catch(e=>{delete page[id];throw e});
 /* The story is one long page on their site. Short bold lines are its headings, so each one starts a chapter. Only plain text is kept. */
