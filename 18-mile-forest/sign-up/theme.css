@@ -1,0 +1,10 @@
+:root{--bg:#fff;--ink:#3d2b16;--soft:#6f5a3c;--line:#e2cf9f;--edge:#a98638;--panel:#f3e7cb;--field:#fff;--ok:#f6edd6;--wait:#fbe3b0;--gold:#b5520c}
+body[data-c]{--main:#b5520c;--main2:#933f05;--mainink:#8f4208;--tint:#f3e7cb;font-family:Sarabun,"Noto Sans Myanmar",sans-serif;border-top:4px solid #a9781f}
+h1,h2,.when,.brand{font-family:Trirong,"Noto Serif Myanmar",serif}
+button,.btn,.go{border-radius:30px;padding-inline:24px}.nav .nl,.link,.tabs button{border-radius:0;padding-inline:0}.lang{border-color:var(--line)}
+input,select,textarea{border-radius:0 14px 0 14px}input[type=checkbox],input[type=radio]{border-radius:0}.pick label{border-radius:0 14px 0 14px}
+.nav{border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);font-size:22px}.brand img{flex:none}.brand small{font-family:Sarabun,"Noto Sans Myanmar",sans-serif;text-decoration:underline;text-underline-offset:4px}
+.hero{background:var(--panel);color:var(--ink)}.hero img{object-position:60% 60%;border-radius:0 0 0 90px}.hero .when{color:#7e560d}.hero .meta{color:var(--soft)}.gold,.gold:hover{background:var(--main);border-color:var(--main);color:#fff}.gold:hover{background:var(--main2)}.ghost,.ghost:hover{color:var(--ink);border-color:var(--edge);background:none}
+.res,.box{border-radius:0 34px 0 34px}.pair img,.half img{border-radius:0 34px 0 34px}footer{background:#4b3414;color:#fbf0d6}footer a:not(.btn),footer .link,footer .sm{color:#f2cf7d}footer h2{color:#f2cf7d}
+@media(max-width:620px){.brand{font-size:17px;gap:10px}.brand img{width:54px;height:54px}.nav .brand small,.nav:not(:has(select)) .brand small{display:none}.hero img{border-radius:0 0 0 50px}}
+.half .tall{display:none}.half{grid-template-columns:minmax(0,1fr)}.half>div{max-width:760px}
