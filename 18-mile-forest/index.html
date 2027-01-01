@@ -6,13 +6,14 @@
 <meta name="theme-color" content="#14301d">
 <link rel="icon" href="img/logo.webp">
 <link rel="manifest" href="app.webmanifest">
+<script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.mileAsk=e;window.dispatchEvent(new Event("mile-ask"))})</script>
 <link rel="apple-touch-icon" href="img/app-ios.png">
 <meta name="apple-mobile-web-app-title" content="၁၈ မိုင်တောရ">
 <link rel="preload" as="fetch" crossorigin href="data.json?v=3">
 <link rel="preload" as="image" href="img/road.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap">
-<link rel="stylesheet" href="home.css?v=9">
+<link rel="stylesheet" href="home.css?v=10">
 </head><body>
 <header><div class="in"><a class="brand" href="#top"><img src="img/logo.webp" alt="" width="58" height="58"><span>၁၈ မိုင်တောရ<small>18 Mile Forest Dhamma Center</small></span></a>
 <button id="menu" aria-expanded="false" aria-controls="nav">မီနူး</button>
@@ -22,6 +23,7 @@
 <h1>အားလုံးသတ္တဝါတွေ ကျန်းမာ ချမ်းသာစွာဖြင့် သစ္စာတရားများကို သိမြင်နိုင်ကြပါစေ။</h1>
 <p class="cta"><button class="sun" data-radio>တရားတော် နာယူရန်</button><button class="ghost" data-read="life">ဘဝသစ္စာ ဖတ်ရန်</button></p></div></div>
 <div class="next"><div class="in" id="next"></div></div>
+<section class="in" id="card" hidden><div><img src="img/app-192.png" alt="" width="56" height="56"><p><b id="ct"></b><span id="cp"></span></p><button class="red" id="ci">ထည့်သွင်းရန်</button><button class="lk" id="cx2">မလိုပါ</button></div></section>
 <section class="in" id="mine" hidden></section>
 
 <section class="in work"><div><img src="img/study.webp" alt="သဲလမ်းပေါ်တွင် စာသင်နေသော ကိုရင်များ" width="800" height="450" loading="lazy"><h2>၁၈မိုင်တောရ၏ သာသနာပြုလုပ်ငန်းများ</h2><ul><li>သမထ/ဝိပဿနာ တရားတော်များ ဖြန့်ဝေပေးခြင်း။</li><li>ကိုရင်များအား အကျင့်တောရသာသနာနှင့် စာပေသင်ကြားပို့ချပေးခြင်း ပရိယတ်သာသနာပြုလုပ်ငန်းများကို လုပ်ဆောင်နေခြင်း။</li><li>အလှူ့ရှင်များ၏ လှူဒါန်းမှုအစုစုကို စီစဉ်ဆောင်ရွက်ပေးခြင်း။</li></ul></div>
@@ -52,5 +54,5 @@
 <dialog id="reader" aria-labelledby="bkt"><div class="rh"><button id="toc2">မာတိကာ</button><p id="bkt"></p><span class="sz"><button id="sm" aria-label="စာလုံးသေးရန်">က−</button><button id="lg" aria-label="စာလုံးကြီးရန်">က+</button></span><button id="db" hidden></button><button id="rx">ပိတ်ရန်</button></div><div id="stage"><div id="book"></div><button id="ribbon" aria-pressed="false" aria-label="စာမှတ် ထားရန်"><span>စာမှတ်</span></button></div><div class="rf"><button id="pv">ရှေ့စာမျက်နှာ</button><p id="wh" aria-live="polite"></p><button id="nxp">နောက်စာမျက်နှာ</button></div><div id="cont" inert><div class="hd"><h2>မာတိကာ</h2><button class="lk" id="cx">ပိတ်ရန်</button></div><div id="clist"></div></div></dialog>
 <dialog id="look" aria-label="ဓာတ်ပုံ"><img alt=""><p></p><button id="lp">ရှေ့ပုံ</button><button id="ln">နောက်ပုံ</button><button id="lx">ပိတ်ရန်</button></dialog>
 <div id="tip" role="status"></div>
-<script src="radio.js?v=3"></script><script src="reader.js?v=3"></script><script src="db.js?v=1"></script><script src="save.js?v=1"></script><script src="pages.js?v=2"></script><script src="home.js?v=6"></script>
+<script src="radio.js?v=3"></script><script src="reader.js?v=3"></script><script src="db.js?v=1"></script><script src="save.js?v=2"></script><script src="pages.js?v=2"></script><script src="home.js?v=6"></script>
 </body></html>

@@ -35,12 +35,15 @@ let sure='';$('rows').addEventListener('click',e=>{const g=e.target.closest('[da
 Mile.ready.then(()=>{btn();if(can)check()}).catch(()=>{});Mile.on('radio',btn);
 
 /* put the site on the device */
-const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1);let prompt=null;
-const how=()=>{$('inst').hidden=!prompt;$('ihow').textContent=app||prompt?'':/FBAN|FBAV|Viber|Line\/|Telegram/i.test(ua)?`ထည့်သွင်းရန် ဤစာမျက်နှာကို ${ios?'Safari':'Chrome'} ဖြင့် ဖွင့်ပါ။`:ios?'ထည့်သွင်းရန် Safari တွင် Share ကို နှိပ်ပြီး Add to Home Screen ကို ရွေးပါ။':/Android/.test(ua)?'ထည့်သွင်းရန် Chrome မီနူး (⋮) ကို နှိပ်ပြီး Add to Home screen ကို ရွေးပါ။':'ထည့်သွင်းရန် Chrome သို့မဟုတ် Edge ၏ မီနူးတွင် Install ကို ရွေးပါ။'};how();
+const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1);let prompt=window.mileAsk||null,fresh=false;
+/* the card near the top of the home page: one tap where the browser can install, the steps on iPhone; gone once installed or refused */
+const card=()=>{const show=fresh||(!app&&!store.get('nocard',0)&&(prompt||(ios&&!/FBAN|FBAV|Viber|Line\/|Telegram/i.test(ua))));$('card').hidden=!show;if(!show)return;$('ct').textContent=fresh?'ထည့်သွင်းပြီးပါပြီ':`၁၈ မိုင်တောရကို ${ios||/Android/.test(ua)?'ဖုန်း':'ကွန်ပျူတာ'}တွင် ထည့်သွင်းထားရန်`;$('cp').textContent=fresh?'နောက်တစ်ကြိမ်တွင် ၁၈ မိုင်တောရ ပုံလေးကို နှိပ်၍ ဖွင့်နိုင်ပါသည်။':prompt?'လင့်ခ်ကို ပြန်ရှာစရာမလိုဘဲ ပုံလေးကို နှိပ်၍ ဖွင့်နိုင်ပါသည်။':'Safari တွင် Share ကို နှိပ်ပြီး Add to Home Screen ကို ရွေးပါ။';$('ci').hidden=fresh||!prompt;$('cx2').textContent=fresh?'ပိတ်ရန်':'မလိုပါ'};
+$('cx2').onclick=()=>{if(!fresh)store.set('nocard',1);fresh=false;card()};$('ci').onclick=()=>$('inst').click();
+const how=()=>{card();$('inst').hidden=!prompt;$('ihow').textContent=app||prompt?'':/FBAN|FBAV|Viber|Line\/|Telegram/i.test(ua)?`ထည့်သွင်းရန် ဤစာမျက်နှာကို ${ios?'Safari':'Chrome'} ဖြင့် ဖွင့်ပါ။`:ios?'ထည့်သွင်းရန် Safari တွင် Share ကို နှိပ်ပြီး Add to Home Screen ကို ရွေးပါ။':/Android/.test(ua)?'ထည့်သွင်းရန် Chrome မီနူး (⋮) ကို နှိပ်ပြီး Add to Home screen ကို ရွေးပါ။':'ထည့်သွင်းရန် Chrome သို့မဟုတ် Edge ၏ မီနူးတွင် Install ကို ရွေးပါ။'};how();
 /* the installed copy keeps the site's own pictures too, so it looks right without internet */
 const pics=()=>{if(app||pics.now)document.querySelectorAll('img[src^="img/"]').forEach(i=>{fetch(i.getAttribute('src')).catch(()=>{})})};
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;how()});$('inst').onclick=async()=>{const p=prompt;prompt=null;await p.prompt();how()};
-addEventListener('appinstalled',()=>{prompt=null;pics.now=1;pics();how();$('ihow').textContent='ထည့်သွင်းပြီးပါပြီ။'});
+addEventListener('mile-ask',()=>{prompt=window.mileAsk;how()});$('inst').onclick=async()=>{const p=prompt;prompt=null;await p.prompt();await p.userChoice;how()};
+addEventListener('appinstalled',()=>{prompt=null;fresh=true;pics.now=1;pics();how();$('ihow').textContent='ထည့်သွင်းပြီးပါပြီ။'});
 const net=()=>{$('off').hidden=navigator.onLine};addEventListener('online',net);addEventListener('offline',net);net();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(app&&navigator.onLine)Mile.ready.then(()=>setTimeout(pics,3000))}).catch(()=>{});
 return{has:k=>!!S[k]?.ok,list,book:btn,async talk(id){try{const k='t'+id,e=S[k],c=await caches.open('mile-talks'),b=[];for(let i=0;i<e.all;i++)b.push(await(await c.match(part(k,i))).blob());return URL.createObjectURL(new Blob(b,{type:e.y}))}catch{check();return null}}}})();
