@@ -1,6 +1,5 @@
 {
 const {$,d,esc,url}=Mile;
-[$('prog')].forEach(r=>r.innerHTML='<i></i>'.repeat(18));
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>{$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false)};
 
 /* retreats: same calendar and opening rule as the sign-up page, whose trial date is 12 January 2027 */
@@ -48,16 +47,4 @@ const look=$('look'),pics=[...document.querySelectorAll('.pics img')],big=look.q
 function pic(i,from){pi=(i+pics.length)%pics.length;big.src=pics[pi].src;big.alt=pics[pi].alt;look.querySelector('p').textContent=pics[pi].alt;const go=()=>{if(calm)return;const a=from?.getBoundingClientRect(),z=big.getBoundingClientRect();big.animate(a?[{transform:`translate(${a.x+a.width/2-z.x-z.width/2}px,${a.y+a.height/2-z.y-z.height/2}px) scale(${a.height/z.height})`},{transform:'none'}]:[{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:a?480:260,easing:'cubic-bezier(.2,.8,.2,1)'})};big.complete?go():big.onload=()=>{big.onload=null;go()}}
 pics.forEach((p,i)=>{p.tabIndex=0;p.setAttribute('role','button');p.onclick=()=>{look.showModal();Mile.layer(look,()=>look.close());pic(i,p)};p.onkeydown=e=>{if(e.key==='Enter')p.click()}});
 $('lp').onclick=()=>pic(pi-1);$('ln').onclick=()=>pic(pi+1);$('lx').onclick=()=>Mile.back();look.oncancel=e=>{e.preventDefault();Mile.back()};look.onclick=e=>{if(e.target===look)Mile.back()};look.onkeydown=e=>{if(e.key==='ArrowLeft')pic(pi-1);if(e.key==='ArrowRight')pic(pi+1)};
-
-/* 18 minutes: a bell, the Sayadaw's 16.6-minute anapana talk, silence, and a bell at the 18th milestone */
-const VOICE=url('audios/usa-oct-21/102_အာနာပါန+ကမ္မဌာန်း.mp3'),SCENE=['mist','line','river','rows','platform','road'],room=$('room'),ph=room.querySelectorAll('.ph'),posts=$('prog').children;
-let ac,t0,tick,vo,shown,lock,said,start;
-function bell(at=0){ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime+at;[[1,.34,9],[2.01,.2,7],[2.76,.14,5],[4.1,.09,3],[5.43,.05,1.8]].forEach(([f,g,s])=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=196*f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.012);a.gain.exponentialRampToValueAtTime(.0001,t+s);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+s)})}
-const voice=on=>{$('voice').setAttribute('aria-pressed',on);$('voice').textContent=on?'တိတ်ဆိတ်စွာ ထိုင်ရန်':'တရားတော်ဖြင့် ထိုင်ရန်';if(vo)vo.muted=!on};
-function scene(n){if(n===shown)return;shown=n;const a=ph[n%2],b=ph[1-n%2];a.style.backgroundImage=`url(img/${SCENE[n]}.webp)`;a.style.setProperty('--lit',.4+n*.11);a.classList.add('on');b.classList.remove('on');if(SCENE[n+1])new Image().src=`img/${SCENE[n+1]}.webp`}
-function beat(){const s=(Date.now()-t0)/1000,m=Math.min(18,Math.floor(s/60));[...posts].forEach((p,i)=>p.classList.toggle('done',i<m));$('prog').setAttribute('aria-valuenow',m);scene(Math.min(5,Math.floor(m/3)));if(s>12&&said===0){said=1;$('mid').textContent=''}
-  if(m===18&&said<2){said=2;[0,5,10].forEach(bell);$('mid').textContent=document.querySelector('h1').textContent;$('voice').hidden=true;clearInterval(tick);lock?.release?.().catch(()=>{});lock=null}}
-$('sit').onclick=()=>{Mile.radio.pause();room.showModal();Mile.layer(room,()=>room.close());shown=-1;said=0;t0=Date.now();$('voice').hidden=false;$('mid').textContent='အာနာပါန ကမ္မဌာန်း';ph.forEach(p=>p.classList.remove('on'));bell();vo=new Audio(VOICE);vo.volume=0;vo.play().catch(()=>{});vo.pause();vo.volume=1;const v=vo;start=setTimeout(()=>{if(room.open)v.play().catch(()=>{})},7000);voice(true);beat();tick=setInterval(beat,500);navigator.wakeLock?.request('screen').then(x=>room.open?lock=x:x.release()).catch(()=>{})};
-$('voice').onclick=()=>voice($('voice').getAttribute('aria-pressed')!=='true');$('leave').onclick=()=>Mile.back();room.oncancel=e=>{e.preventDefault();Mile.back()};
-room.onclose=()=>{clearInterval(tick);clearTimeout(start);vo?.pause();vo=null;ac?.close();ac=null;lock?.release?.().catch(()=>{});lock=null;$('sit').focus({preventScroll:true})};
 }
