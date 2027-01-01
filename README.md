@@ -16,4 +16,4 @@ The pages show "not open yet" unless the address carries the preview parameter, 
 
 All sign-up pages load the same `app.js`, `townships.js` and `app.css`. After changing any of them, raise the `?v=` number in every `index.html` that loads them so browsers fetch the new copy.
 
-Redesign in progress: `18-mile-forest/new/` is the new home page (own words, photos and logo colors of the center, plus the 18-minute sitting). Links to pages not redone yet go to `18-mile-forest/`.
+Redesign in progress: `18-mile-forest/new/` is the new home page (own words, photos and logo colors of the center, plus the Dhamma player in `radio.js` and the book reader in `reader.js`; listening and reading places stay in the visitor's browser). `new/books/` holds page pictures of two sample books. Links to pages not redone yet go to `18-mile-forest/`.
