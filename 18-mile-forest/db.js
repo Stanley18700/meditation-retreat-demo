@@ -1,0 +1,3 @@
+/* The one door to the database. This key is meant to be public: it can only call the functions in database/1-tables-and-rules.sql. */
+const DB='https://iwowgbwqiofltovoaccs.supabase.co',KEY_PUBLIC='sb_publishable__QP_GN7IkJ4qH0PUxlBxLA_thS703s_';
+async function db(name,args={},token){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(`${DB}/rest/v1/rpc/${name}`,{method:'POST',signal:c.signal,headers:{apikey:KEY_PUBLIC,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(args)});if(r.status===401)return{error:'login'};if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}}

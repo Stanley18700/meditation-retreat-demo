@@ -136,9 +136,9 @@ const PREVIEW=new URLSearchParams(location.search).has('preview')||!!window.IMG;
 const FB={mile:'https://www.facebook.com/18milesforest',mrauk:'https://www.facebook.com/profile.php?id=61590022220652'},TEL={mile:'09403090106'};
 const U={lang:'my',c:ONLY||'mile',view:'home',tab:'apps',r:null,p:null,oret:{...ORET},aret:{...ARET},id:{},q:''};
 let S;
-try{const x=JSON.parse(localStorage.getItem(KEY));S=x.S;if(x.chose)U.lang=U.chose=x.chose;if(!ONLY&&CN[x.c])U.c=x.c;if(!S.mile||!S.mrauk)throw 0}catch{S=seed()}
+try{if(window.LIVE)throw 0;const x=JSON.parse(localStorage.getItem(KEY));S=x.S;if(x.chose)U.lang=U.chose=x.chose;if(!ONLY&&CN[x.c])U.c=x.c;if(!S.mile||!S.mrauk)throw 0}catch{S=seed()}
 let other;try{other=JSON.parse(localStorage.getItem(KEY)).c}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,chose:U.chose,c:ONLY?other:U.c}))}catch{}};
+const save=()=>{if(window.LIVE)return;try{localStorage.setItem(KEY,JSON.stringify({S,chose:U.chose,c:ONLY?other:U.c}))}catch{}};
 const C=()=>S[U.c],ret=id=>C().retreats.find(r=>r.id===id);
 const pname=p=>{const x=C().people[p]||{};return esc(L()&&x.my||x.name||showId(p))},pfather=p=>{const x=C().people[p]||{};return esc(L()&&x.fmy||x.father||'')};
 
@@ -155,7 +155,7 @@ const lock=()=>`<button class="brand" data-a="home">${CN[U.c].s[L()]}<small>${t(
 function topbar(){const nl=(v,k)=>`<button class="nl" data-a="jump" data-v="${v}">${t(k)}</button>`,off=U.view==='office';
   return `<header class="nav"><div class="in">${lock()}${ONLY?'':`<select id="csel" aria-label="${t('center')}">${Object.keys(CN).map(k=>`<option value="${k}" ${k===U.c?'selected':''}>${CN[k].s[L()]}</option>`).join('')}</select>`}${off?`<button data-a="role" data-v="home">${t('toYogi')}</button>`:nl('list','n1')+nl('how','n2')+`<button class="nl" data-a="status">${t('n3')}</button>`}<button class="lang" data-a="lang" lang="${L()?'en':'my'}">${L()?'English':'မြန်မာ'}</button></div></header>`}
 const callB=()=>TEL[U.c]?`<a class="btn" href="tel:${TEL[U.c]}">${t('call',{n:mm(TEL[U.c].replace(/^(..)(...)(...)(...)$/,'$1 $2 $3 $4'))})}</a>`:'';
-const foot=()=>U.view==='office'?`<footer><div class="in"><p>${t('sampleN')} <button class="link" data-a="reset">${t('reset')}</button></p></div></footer>`:`<footer><div class="in"><div class="stack">${TEL[U.c]?`<h2>${t('helpH')}</h2><p>${t('helpP')}</p>${callB()}`:''}</div><div><strong>${CN[U.c].n[L()]}</strong><p>${CN[U.c].a[L()]}</p><p><a href="${FB[U.c]}">Facebook</a></p><button class="link sm" data-a="role" data-v="office">${t('staff')}</button></div></div></footer>`;
+let foot=()=>U.view==='office'?`<footer><div class="in"><p>${t('sampleN')} <button class="link" data-a="reset">${t('reset')}</button></p></div></footer>`:`<footer><div class="in"><div class="stack">${TEL[U.c]?`<h2>${t('helpH')}</h2><p>${t('helpP')}</p>${callB()}`:''}</div><div><strong>${CN[U.c].n[L()]}</strong><p>${CN[U.c].a[L()]}</p><p><a href="${FB[U.c]}">Facebook</a></p><button class="link sm" data-a="role" data-v="office">${t('staff')}</button></div></div></footer>`;
 const gate=()=>`<main class="in"><div class="narrow stack"><h1>${t('gateH')}</h1><p>${t('gateP')}</p><p><a class="btn" href="${FB[U.c]}">${t('gateB')}</a></p></div></main>`;
 const ruleLine=()=>t('ruleP',{n:mm(C().rules.limit),s:C().rules.scope==='track'?t('ruleS'):''});
 const prep=()=>`<dl class="prep">${[1,2,3,4,5,6].map(i=>`<div><dt>${t('prep'+i)}</dt><dd>${t('pp'+i)}</dd></div>`).join('')}</dl>`;
@@ -276,4 +276,4 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
 const boot=d=>{if(d?.U)Object.assign(U,d.U);if(ONLY)U.c=ONLY;try{history.scrollRestoration='manual'}catch{}const h=history.state;show(d?.U?here():h?.yogi||(new URLSearchParams(location.search).has('office')?{view:'office',c:U.c,r:null,p:null,tab:U.tab}:null));hist2('replace',at,h?.y||0);render();if(h?.y)scrollTo(0,h.y)};
 addEventListener('pagehide',()=>hist2('replace',at,scrollY));
 window.claude?.hot?.snapshot?.(()=>{grab();return{U:JSON.parse(JSON.stringify(U))}});
-if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+if(window.LIVE);else if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);

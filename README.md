@@ -15,3 +15,5 @@ A clickable concept demo of a retreat reservation page with a "no repeat in a ro
 The pages show "not open yet" unless the address carries the preview parameter, so real yogis can't mistake the trial for a working sign-up. Nothing is sent anywhere yet.
 
 All sign-up pages load the same `app.js`, `townships.js` and `app.css`. After changing any of them, raise the `?v=` number in every `index.html` that loads them so browsers fetch the new copy.
+
+`18-mile-forest/database/` holds the SQL behind 18 Mile's sign-up, office and yogi search (Supabase). Run file 1, then file 2 for the calendar and made-up yogis. `18-mile-forest/db.js` holds the address and public key. The other two sign-up pages still keep their sample data in the browser.

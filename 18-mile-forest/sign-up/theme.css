@@ -12,3 +12,5 @@ footer{background:#14301d;color:#cfdac5}footer h2,footer strong{color:#fff}foote
 #toast{border-radius:0;background:#14301d}dialog{border-radius:0}dialog::backdrop{background:#0d2314b3}:focus-visible{outline-color:#c8164f}
 @media(max-width:620px){body,:lang(my) body{font-size:16px}.nav{position:static}.nav>div{min-height:66px}.brand{font-size:17px}.brand img{width:48px;height:48px}.nav .brand small,.nav:not(:has(select)) .brand small{display:block}.hero img{height:36vh;object-position:66% 60%}h1,:lang(my) h1,.hero h1{font-size:21px}.go,.gold,.ghost{min-height:52px;font-size:17px}input,select{min-height:52px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.trialn{padding:8px 14px;background:#fff0c2}.newd{margin-top:8px;padding:8px 12px;background:#fff0c2;color:#1c2a1f}.busy{cursor:progress}.busy .go{opacity:.55}
+@media(max-width:600px){.nav .in:has([data-a=role]) .brand span{display:none}.nav [data-a=role]{white-space:nowrap}}
