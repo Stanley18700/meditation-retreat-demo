@@ -1,10 +1,14 @@
-:root{--bg:#fff;--ink:#3d2b16;--soft:#6f5a3c;--line:#e2cf9f;--edge:#a98638;--panel:#f3e7cb;--field:#fff;--ok:#f6edd6;--wait:#fbe3b0;--gold:#b5520c}
-body[data-c]{--main:#b5520c;--main2:#933f05;--mainink:#8f4208;--tint:#f3e7cb;font-family:Sarabun,"Noto Sans Myanmar",sans-serif;border-top:4px solid #a9781f}
-h1,h2,.when,.brand{font-family:Trirong,"Noto Serif Myanmar",serif}
-button,.btn,.go{border-radius:30px;padding-inline:24px}.nav .nl,.link,.tabs button{border-radius:0;padding-inline:0}.lang{border-color:var(--line)}
-input,select,textarea{border-radius:0 14px 0 14px}input[type=checkbox],input[type=radio]{border-radius:0}.pick label{border-radius:0 14px 0 14px}
-.nav{border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);font-size:22px}.brand img{flex:none}.brand small{font-family:Sarabun,"Noto Sans Myanmar",sans-serif;text-decoration:underline;text-underline-offset:4px}
-.hero{background:var(--panel);color:var(--ink)}.hero img{object-position:60% 60%;border-radius:0 0 0 90px}.hero .when{color:#7e560d}.hero .meta{color:var(--soft)}.gold,.gold:hover{background:var(--main);border-color:var(--main);color:#fff}.gold:hover{background:var(--main2)}.ghost,.ghost:hover{color:var(--ink);border-color:var(--edge);background:none}
-.res,.box{border-radius:0 34px 0 34px}.pair img,.half img{border-radius:0 34px 0 34px}footer{background:#4b3414;color:#fbf0d6}footer a:not(.btn),footer .link,footer .sm{color:#f2cf7d}footer h2{color:#f2cf7d}
-@media(max-width:620px){.brand{font-size:17px;gap:10px}.brand img{width:54px;height:54px}.nav .brand small,.nav:not(:has(select)) .brand small{display:none}.hero img{border-radius:0 0 0 50px}}
-.half .tall{display:none}.half{grid-template-columns:minmax(0,1fr)}.half>div{max-width:760px}
+/* The sign-up app in the look of the main site */
+:root{--bg:#fff;--ink:#1c2a1f;--soft:#5b665c;--line:#d5dad0;--edge:#8f9b89;--panel:#f2f5ea;--field:#fff;--ok:#eaf1d8;--wait:#fff0c2;--gold:#ffc51c}
+body[data-c]{--main:#c8164f;--main2:#a50f3f;--mainink:#14301d;--tint:#f2f5ea}
+body,:lang(my) body{font:16px/1.65 Padauk,"Myanmar Text",sans-serif;word-spacing:-.1em}
+h1,h2,h3,.when,.brand,strong,b,button,.btn,label,legend,.tag,.prep dt{font-weight:700!important}label input,label select,.chk,.pick label,.nav .nl,.link{font-weight:400!important}
+h1,:lang(my) h1{font-size:25px;line-height:1.6}h2,:lang(my) h2{font-size:20px;line-height:1.6;color:#14301d}.when{font-size:22px}:lang(my) .trail div{line-height:1.6}
+button,.btn,.go,input,select,textarea,.pick label,.seen{border-radius:0}button,.btn,.go,.gold,.ghost{min-height:48px;padding-top:10px}input,select{min-height:50px}.link,.nav .nl,.tabs button{padding-top:8px}button{transition:background .2s,color .2s,transform .15s}button:active{transform:scale(.98)}
+.nav{position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line)}.nav>div{min-height:78px;padding-block:6px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#14301d;font-size:20px;line-height:1.45}.brand img{width:58px;height:58px;flex:none}.brand small{font-size:13px;line-height:1.35;color:#c8164f;text-decoration:underline;text-underline-offset:3px;font-weight:400}
+.hero{background:#14301d;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.hero img{min-height:360px;object-position:66% 60%}.hero .when{color:#ffc51c}.gold,.gold:hover{background:#ffc51c;border-color:#ffc51c;color:#2b2000}.hero .txt{gap:12px}
+main{padding-block:30px 56px;animation:in .5s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateY(14px)}}.sec{margin-top:44px}.dates{border-color:#14301d}.dates article{padding:12px 0}.dates strong{font-size:17px}.dates article:not(.shut) button{background:#c8164f;border-color:#c8164f;color:#fff}.pair{display:none}.half .tall{display:none}.half{grid-template-columns:minmax(0,1fr)}.half>div{max-width:760px}
+footer{background:#14301d;color:#cfdac5}footer h2,footer strong{color:#fff}footer a:not(.btn),footer .link,footer .sm{color:#ffc51c}
+#toast{border-radius:0;background:#14301d}dialog{border-radius:0}dialog::backdrop{background:#0d2314b3}:focus-visible{outline-color:#c8164f}
+@media(max-width:620px){body,:lang(my) body{font-size:16px}.nav{position:static}.nav>div{min-height:66px}.brand{font-size:17px}.brand img{width:48px;height:48px}.nav .brand small,.nav:not(:has(select)) .brand small{display:block}.hero img{height:36vh;object-position:66% 60%}h1,:lang(my) h1,.hero h1{font-size:21px}.go,.gold,.ghost{min-height:52px;font-size:17px}input,select{min-height:52px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
