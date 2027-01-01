@@ -8,11 +8,11 @@ A clickable concept demo of a retreat reservation page with a "no repeat in a ro
 
 ## Pages
 
-- `/` has a menu to switch between the two centers.
+- `/` opens the new 18 Mile website. Mrauk-U keeps its own link.
 - `/18-mile/` and `/mrauk-u/` show one center only.
 - `/18-mile-forest/` is the new 18 Mile website: `home.js` (home page), `radio.js` (Dhamma player), `reader.js` (page-turning books), `pages.js` (photo albums and yogi list), with its own sign-up page in `sign-up/`. `data.json` holds titles and addresses; talks, album photos and the life story load from the center's own servers. `books/` holds page pictures of the center's books. Listening and reading places stay in the visitor's browser. The yogi page asks the database for one matching record (made-up yogis for now). `new/` only forwards the earlier link.
 
-The pages show "not open yet" unless the address carries the preview parameter, so real yogis can't mistake the trial for a working sign-up. Nothing is sent anywhere yet.
+`/18-mile/` and `/mrauk-u/` show "not open yet" unless the address carries the preview parameter. The new 18 Mile website is open without it; its sign-up pages say on every screen that they are a trial. That line goes away when `app.settings.trial_today` is set to null. No page is listed on search engines.
 
 All sign-up pages load the same `app.js`, `townships.js` and `app.css`. After changing any of them, raise the `?v=` number in every `index.html` that loads them so browsers fetch the new copy.
 

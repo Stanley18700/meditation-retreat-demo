@@ -7,7 +7,7 @@ const M=['ဇန်နဝါရီ','ဖေဖော်ဝါရီ','မတ်'
 const day=(x,n)=>{const e=new Date(x+'T00:00Z');e.setUTCDate(e.getUTCDate()+n);return e.toISOString().slice(0,10)};
 const R='0108n 0122n 0212o 0226n 0312n 0326o 0412b 0507n 0521n 0604o 0618n 0709n 0723o 0806n 0820n 0903o 0917n 1008n 1022o 1105n 1119n 1203o 1217n'.split(' ').map((s,i)=>{const a=`2027-${s.slice(0,2)}-${s.slice(2,4)}`;return{no:82+i,a,b:day(a,s[4]==='b'?5:2),k:s[4]}});
 R.forEach((r,i)=>{let x=i?day(R[i-1].b,1):'2026-12-22';while(new Date(x).getUTCDay()!==2)x=day(x,1);r.open=x});
-const now=new Date(Date.now()+6.5*36e5).toISOString().slice(0,10),T=now>'2027-01-12'?now:'2027-01-12',dd=x=>d(+x.slice(8)),mo=x=>M[x.slice(5,7)-1],ok=r=>r.a>T&&r.open<=T,su=r=>`sign-up/?preview&r=${r.no}`;
+const now=new Date(Date.now()+6.5*36e5).toISOString().slice(0,10),T=now>'2027-01-12'?now:'2027-01-12',dd=x=>d(+x.slice(8)),mo=x=>M[x.slice(5,7)-1],ok=r=>r.a>T&&r.open<=T,su=r=>`sign-up/?r=${r.no}`;
 const nx=R.find(ok)||R.find(r=>r.a>T);
 $('next').innerHTML=nx?`<b>(${d(nx.no)}) ကြိမ်မြောက် တရားစခန်း</b><span>၂၀၂၇ ${mo(nx.a)} ${dd(nx.a)} မှ ${dd(nx.b)}</span><span>${K[nx.k]}</span>${ok(nx)?`<a href="${su(nx)}">စာရင်းပေးရန်</a>`:`<span>${mo(nx.open)} ${dd(nx.open)}၊ မနက် ၉ နာရီတွင် စာရင်းဖွင့်မည်</span>`}`:'';
 $('year').innerHTML=M.map((m,i)=>`<div><h3>${m}</h3>${R.filter(r=>+r.a.slice(5,7)===i+1).map(r=>`<button data-r="${r.no}" class="${r.a<=T?'past':ok(r)?'now':''}" aria-label="${m} ${dd(r.a)} မှ ${dd(r.b)}"><i class="${r.k}"></i>${dd(r.a)} – ${dd(r.b)}</button>`).join('')}</div>`).join('');

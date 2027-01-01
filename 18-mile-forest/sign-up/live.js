@@ -11,6 +11,8 @@ const take=i=>{TODAYS.mile=i.today;U.trial=i.trial;S.mile={retreats:i.retreats,r
 const warn=()=>U.trial?`<p class="trialn">${x$('trialIn')}</p>`:'';
 
 /* ---------- visitors ---------- */
+/* people reach this page from the open website, so every screen says it is a trial */
+topbar=(f=>()=>f()+(U.trial&&U.view!=='office'?`<p class="strip"><span class="in">${t('trial')} ${t('gateP')}</span></p>`:''))(topbar);
 {const f=idForm;idForm=()=>{const s=U.view==='status';return f().replace('</h2>','</h2>'+warn()).replace('<button class="go">',s?`<label for="sph">${t('phone')}<input id="sph" type="tel" autocomplete="off" value="${esc(U.ph||'')}"></label><button class="go">`:'<button class="go">')}}
 const judge0=judge;judge=(C0,p,r,reg)=>U.view==='office'?judge0(C0,p,r,reg):{code:U.v?.code||'ok',n:U.v?.n||1,m:U.v?.no?{no:U.v.no}:null,reg:{status:'pending'}};
 resultV=(f=>()=>{const r=ret(U.r),v=U.v;if(!v||v.p!==U.p||v.r!==U.r)return checkV();if(v.code==='ok'||v.code==='dup')return f().replace(/<p><span class="tag">[^<]*<\/span><\/p>/,'');
@@ -51,4 +53,4 @@ foot=(f=>()=>{const h=f();return U.view==='office'?'':h})(foot);
 (async function start(){$('app').innerHTML=`<main class="in"><p>${x$('wait')}</p></main>`;const i=await ask('site_info');if(i.error){$('app').innerHTML=`<main class="in"><div class="narrow stack"><p>${x$('net')}</p><button class="go" id="re">${x$('again')}</button></div></main>`;$('re').onclick=start;return}take(i);S.mile.people={};S.mile.regs=[];
   const h=history.state?.yogi;if(h&&['result','done','status'].includes(h.view))history.replaceState({...history.state,yogi:{view:'home',c:'mile',r:null,p:null,tab:'apps'}},'');
   const q=new URLSearchParams(location.search).get('r'),x=q&&C().retreats.find(x=>x.id===q);boot();
-  if(x&&isOpen(x)&&!history.state?.seen&&U.view==='home'){history.replaceState({...history.state,seen:1},'','?preview');go('check',{r:q})}})();
+  if(x&&isOpen(x)&&!history.state?.seen&&U.view==='home'){history.replaceState({...history.state,seen:1},'',location.pathname);go('check',{r:q})}})();

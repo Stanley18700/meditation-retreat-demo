@@ -132,7 +132,7 @@ const PH={mile:{h:['Come and sit with us for three days in the forest','တေ�
 mrauk:{h:['Come and sit with us at <span style="white-space:nowrap">Mrauk-U</span> Dhamma Center','မြောက်ဦးဓမ္မစင်တာတွင် တရားအားထုတ်ရန် ဖိတ်ခေါ်ပါသည်'],fb:'Rakkhapura Buddhist University - Yangon',a:['rbu-hall','Monks paying respects in the hall, October 2026','ခန်းမအတွင်း သံဃာတော်များ'],b:['rbu-study','Monks at a study session','စာသင်ခန်းရှိ သံဃာတော်များ'],c:['rbu-building','The university building at 10th Mile','၁၀ မိုင်ရှိ တက္ကသိုလ် အဆောက်အအုံ'],d:['rbu-library','The library','စာကြည့်တိုက်']}};
 const pic=(k,c)=>{const p=PH[U.c][k];return `<figure class="${c}"><img src="${photo(p[0])}" alt="${p[1+L()]}" ${k==='a'?'fetchpriority="high"':'loading="lazy"'}>${k==='a'?'':`<figcaption>${p[1+L()]}</figcaption>`}</figure>`};
 /* yogis can't wander in before the center opens it: the page needs ?preview in its address */
-const PREVIEW=new URLSearchParams(location.search).has('preview')||!!window.IMG;
+const PREVIEW=new URLSearchParams(location.search).has('preview')||!!window.IMG||!!window.LIVE;
 const FB={mile:'https://www.facebook.com/18milesforest',mrauk:'https://www.facebook.com/profile.php?id=61590022220652'},TEL={mile:'09403090106'};
 const U={lang:'my',c:ONLY||'mile',view:'home',tab:'apps',r:null,p:null,oret:{...ORET},aret:{...ARET},id:{},q:''};
 let S;
