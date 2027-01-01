@@ -17,3 +17,5 @@ A clickable concept demo of a retreat reservation page with a "no repeat in a ro
 All sign-up pages load the same `app.js`, `townships.js` and `app.css`. After changing any of them, raise the `?v=` number in every `index.html` that loads them so browsers fetch the new copy.
 
 `18-mile-forest/database/` holds the SQL behind 18 Mile's sign-up, office and yogi search (Supabase). Run file 1, then file 2 for the calendar and made-up yogis. `18-mile-forest/db.js` holds the address and public key. The other two sign-up pages still keep their sample data in the browser.
+
+The 18 Mile site can be installed like an app. `sw.js` keeps the main page for use without internet and follows the `?v=` numbers in `index.html` by itself; sign-up always needs the internet (`offline.html`). `save.js` keeps talks and books a visitor chose on their device. Talks are saved through the Supabase function `talk` (`database/talk-function.ts`, with `database/3-talk-downloads.sql`), because the center's file server doesn't let other sites save its files. It stops at 4 GB a month for all visitors together.

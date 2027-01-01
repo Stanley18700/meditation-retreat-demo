@@ -5,14 +5,18 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#14301d">
 <link rel="icon" href="img/logo.webp">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="img/app-ios.png">
+<meta name="apple-mobile-web-app-title" content="၁၈ မိုင်တောရ">
+<link rel="preload" as="fetch" crossorigin href="data.json?v=3">
 <link rel="preload" as="image" href="img/road.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap">
-<link rel="stylesheet" href="home.css?v=7">
+<link rel="stylesheet" href="home.css?v=8">
 </head><body>
 <header><div class="in"><a class="brand" href="#top"><img src="img/logo.webp" alt="" width="58" height="58"><span>၁၈ မိုင်တောရ<small>18 Mile Forest Dhamma Center</small></span></a>
 <button id="menu" aria-expanded="false" aria-controls="nav">မီနူး</button>
-<nav id="nav"><a href="#top">မူလစာမျက်နှာ</a><a href="#retreats">တရားစခန်းများ</a><a href="#life">ဘဝသစ္စာ</a><a href="#audio">အသံဖိုင်များ</a><a href="#books">တရားစာအုပ်များ</a><a href="#/yogi">ယောဂီစာရင်း</a><a href="#photos">ဓာတ်ပုံများ</a><a href="#contact">ဆက်သွယ်ရန်</a></nav></div></header>
+<nav id="nav"><a href="#top">မူလစာမျက်နှာ</a><a href="#retreats">တရားစခန်းများ</a><a href="#life">ဘဝသစ္စာ</a><a href="#audio">အသံဖိုင်များ</a><a href="#books">တရားစာအုပ်များ</a><a href="#/yogi">ယောဂီစာရင်း</a><a href="#photos">ဓာတ်ပုံများ</a><a href="#contact">ဆက်သွယ်ရန်</a><a class="ph" href="#app">ဖုန်းတွင် ထည့်သွင်းရန်</a></nav></div><p id="off" role="status" hidden>အင်တာနက် မရှိပါ။ ဒေါင်းလုဒ်လုပ်ထားသည်များကို ဖွင့်နိုင်ပါသည်။ <button class="lk" data-radio="down">ဒေါင်းလုဒ်များ</button></p></header>
 <main id="top">
 <div class="hero"><img src="img/road.webp" alt="တောလမ်းပေါ်တွင် လျှောက်လာသော ရဟန်းတော်" width="1800" height="729"><div class="in">
 <h1>အားလုံးသတ္တဝါတွေ ကျန်းမာ ချမ်းသာစွာဖြင့် သစ္စာတရားများကို သိမြင်နိုင်ကြပါစေ။</h1>
@@ -33,6 +37,8 @@
 
 <section id="photos"><div class="in hd"><h2>ဓာတ်ပုံများ</h2><a href="#/photos">အားလုံး</a></div><div class="pics"><img src="img/rows.webp" alt="သဲလမ်းပေါ်တွင် တရားထိုင်နေသော ကိုရင်များ" loading="lazy"><img src="img/line.webp" alt="တောထဲတွင် တန်းစီလျှောက်နေသော ရဟန်းတော်များ" loading="lazy"><img src="img/house.webp" alt="ဝါးထရံ ကျောင်းဆောင်" loading="lazy"><img src="img/mist.webp" alt="မြူဆိုင်းသော တောထဲမှ တဲများ" loading="lazy"><img src="img/read.webp" alt="ကိုရင်လေးများအား စာဖတ်ပြနေသော ရဟန်းတော်" loading="lazy"><img src="img/alms.webp" alt="ဆွမ်းလောင်းပွဲ" loading="lazy"><img src="img/trees.webp" alt="သစ်ပင်များကြားမှ ဓမ္မာရုံ" loading="lazy"></div></section>
 
+<section class="in" id="app"><div class="inst"><img src="img/logo.webp" alt="" width="72" height="72" loading="lazy"><div><h2>အင်တာနက် မရှိချိန်တွင်လည်း နာယူ၊ ဖတ်ရှုရန်</h2><p>တရားတော်နှင့် စာအုပ်များကို ဒေါင်းလုဒ်လုပ်ထားနိုင်ပါသည်။ ဤဝက်ဘ်ဆိုက်ကို ဖုန်း သို့မဟုတ် ကွန်ပျူတာတွင် အက်ပ်ကဲ့သို့ ထည့်သွင်းထားနိုင်ပါသည်။</p><p id="ihow"></p></div><p class="ib"><button class="red" id="inst" hidden>ထည့်သွင်းရန်</button><button class="lk" data-radio="down">ဒေါင်းလုဒ်များ</button></p></div></section>
+
 <section class="in place" id="contact"><img src="img/map.webp" alt="၁၈ မိုင်တောရ မြေပုံကြမ်း" width="1200" height="900" loading="lazy"><div><h2>ဆက်သွယ်ရန်</h2><p>ရန်ကုန်-နေပြည်တော် အမြန်လမ်းသစ်၊ ၁၈ မိုင် ၃ ဖာလုံ</p><dl><dt>Myanmar</dt><dd><a href="tel:+95930069515">+959 300 695 15</a><br><a href="tel:+959448056620">+959 448 056 620</a></dd><dt>Singapore</dt><dd><a href="tel:+6598006403">+65 9800 6403</a></dd><dt>USA</dt><dd><a href="tel:+15622335534">+1 (562) 233-5534</a></dd><dt>Email</dt><dd><a href="mailto:info@18mileforest.com">info@18mileforest.com</a></dd></dl><p class="links"><a href="https://www.facebook.com/18milesforest/">Facebook</a><a href="https://t.me/+e2faIYD2ATlmMzA1">Telegram</a><a href="https://apps.apple.com/app/18-mile-forest/id1583711010">App Store</a><a href="https://play.google.com/store/apps/details?id=com.eighteenmileforest.eighteenmile">Google Play</a><a href="https://appgallery.huawei.com/app/C106853739">AppGallery</a></p></div></section>
 </main>
 <main id="view" hidden tabindex="-1"></main>
@@ -41,10 +47,10 @@
 <div id="set" inert><div class="art"><img class="ca" src="img/mist.webp" alt=""><button id="shut">ပိတ်ရန်</button></div><div class="dev"><p id="rt"></p><p id="rs"></p>
 <input type="range" id="sk" min="0" max="1000" value="0" aria-label="အချိန်"><p class="tm"><span id="t1"></span><span id="t2"></span></p>
 <div class="keys"><button id="kp" aria-label="ရှေ့တရား"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg></button><button id="kb" aria-label="၁၅ စက္ကန့် နောက်ပြန်">−၁၅</button><button id="pp" aria-label="နာယူရန်"><svg viewBox="0 0 24 24"><path class="p1" d="M7 4v16l13-8z"/><path class="p2" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button id="kf" aria-label="၁၅ စက္ကန့် ရှေ့သို့">+၁၅</button><button id="kn" aria-label="နောက်တရား"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button></div>
-<div class="sub"><button id="sv" aria-pressed="false">သိမ်းထားရန်</button><button id="sp">အမြန်နှုန်း ၁</button><button id="sl">အချိန်မှတ်</button></div></div>
-<div class="lib"><div class="tabs" role="tablist"><button role="tab" data-tab="list">တရားစဉ်များ</button><button role="tab" data-tab="back">နာလက်စ</button><button role="tab" data-tab="kept">သိမ်းထားသည်</button></div><input type="search" id="q" placeholder="တရားခေါင်းစဉ် ရှာရန်" aria-label="တရားခေါင်းစဉ် ရှာရန်"><div id="rows"></div></div></div></aside>
-<dialog id="reader" aria-labelledby="bkt"><div class="rh"><button id="toc2">မာတိကာ</button><p id="bkt"></p><span class="sz"><button id="sm" aria-label="စာလုံးသေးရန်">က−</button><button id="lg" aria-label="စာလုံးကြီးရန်">က+</button></span><button id="rx">ပိတ်ရန်</button></div><div id="stage"><div id="book"></div><button id="ribbon" aria-pressed="false" aria-label="စာမှတ် ထားရန်"><span>စာမှတ်</span></button></div><div class="rf"><button id="pv">ရှေ့စာမျက်နှာ</button><p id="wh" aria-live="polite"></p><button id="nxp">နောက်စာမျက်နှာ</button></div><div id="cont" inert><div class="hd"><h2>မာတိကာ</h2><button class="lk" id="cx">ပိတ်ရန်</button></div><div id="clist"></div></div></dialog>
+<div class="sub"><button id="sv" aria-pressed="false">သိမ်းထားရန်</button><button id="sp">အမြန်နှုန်း ၁</button><button id="sl">အချိန်မှတ်</button><button id="dl">ဒေါင်းလုဒ်လုပ်ရန်</button></div></div>
+<div class="lib"><div class="tabs" role="tablist"><button role="tab" data-tab="list">တရားစဉ်များ</button><button role="tab" data-tab="back">နာလက်စ</button><button role="tab" data-tab="kept">သိမ်းထားသည်</button><button role="tab" data-tab="down">ဒေါင်းလုဒ်များ</button></div><input type="search" id="q" placeholder="တရားခေါင်းစဉ် ရှာရန်" aria-label="တရားခေါင်းစဉ် ရှာရန်"><div id="rows"></div></div></div></aside>
+<dialog id="reader" aria-labelledby="bkt"><div class="rh"><button id="toc2">မာတိကာ</button><p id="bkt"></p><span class="sz"><button id="sm" aria-label="စာလုံးသေးရန်">က−</button><button id="lg" aria-label="စာလုံးကြီးရန်">က+</button></span><button id="db" hidden></button><button id="rx">ပိတ်ရန်</button></div><div id="stage"><div id="book"></div><button id="ribbon" aria-pressed="false" aria-label="စာမှတ် ထားရန်"><span>စာမှတ်</span></button></div><div class="rf"><button id="pv">ရှေ့စာမျက်နှာ</button><p id="wh" aria-live="polite"></p><button id="nxp">နောက်စာမျက်နှာ</button></div><div id="cont" inert><div class="hd"><h2>မာတိကာ</h2><button class="lk" id="cx">ပိတ်ရန်</button></div><div id="clist"></div></div></dialog>
 <dialog id="look" aria-label="ဓာတ်ပုံ"><img alt=""><p></p><button id="lp">ရှေ့ပုံ</button><button id="ln">နောက်ပုံ</button><button id="lx">ပိတ်ရန်</button></dialog>
 <div id="tip" role="status"></div>
-<script src="radio.js?v=2"></script><script src="reader.js?v=2"></script><script src="db.js?v=1"></script><script src="pages.js?v=2"></script><script src="home.js?v=5"></script>
+<script src="radio.js?v=3"></script><script src="reader.js?v=3"></script><script src="db.js?v=1"></script><script src="save.js?v=1"></script><script src="pages.js?v=2"></script><script src="home.js?v=5"></script>
 </body></html>
